@@ -39,7 +39,7 @@
 *Отож, що можна отримати з словника JSON:
 *Вигляд словника після запиту
 *Запит Starbust:
-	"request": {"product_name": «Starburst"}
+ "request": {"product_name": «Starburst"}
 *Відповідь на запит, яка вказує кількість знайдених продуктів:
 	"response": {"products_found": 1}
 *Словник з переліченими продуктами, знайденими на запит «products»
