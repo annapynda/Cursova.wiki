@@ -1,1 +1,8 @@
+Для того щоб розрахувати норми вживання калорій, кількості води в день необхідно створити клас User з атрибутами ім‘я, стать, вага, зріст, вік, рівень активності, а також методи для розрахунку. 
+
+**User(name, gender, weight, height, age, physical)
+**get_Calories()- для визначення норми вживання калорій
+**get_Water()- для визначення норми води
+
+
 https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7Vbfb5swEP5reOwUIL%2F22JBufUilallVbS%2FVFRywanzIuAX61%2B8MJgQoWjqt2sskFPm%2BuzN39312cPwgLb8qyJIbjJhwvFlUOv7W8by1P6NfA1QNsFh9boBY8aiB3A7Y81dmQZsXP%2FOI5b1AjSg0z%2FpgiFKyUPcwUAqLftgBRf%2BtGcRsBOxDEGP0nkc6sW15qw6%2FZjxO2je7S9tfCm2w7SRPIMLiBPKvHD9QiLpZpWXAhJldO5cm78uE91iYYlKfk3AQhSoRHu7Srbfa%2Fczhx3V1YXd5AfFsG77LmbIF66qdQl7wVIAka3NAqffW45INgseS1iGVQZn%2B5oUpzWmAl9ahMSM0TLiIdlDhsyk21xA%2BtdYmQcVfaVsQdk9yK2214C17EXuTSfCMUMVyirltJ%2BAOoBsoe4E7yLUFQhQCspw%2FHttIQcVcblBrTG2QHQ21w8rJmbtHJukEMEyZVhWF2ISW%2B6pvFp2S3JXFklMVrS0IVr3xceeOYFpYjt%2FBtzfi2%2FGo0ZmElOzLmnWif%2Bl4fgn1DIw3ZjIy3E75C1u78XOazNCf%2FMZfn8EpZ5ZUudHTScRAncSPrlWj8IkFKJBK3Ups5MqFGECtYgU76Em95hmEXMa7OmY775BvliYDIeUeRH2oEx5FTBqtoQYNjbCMijKkkmsaFxt6iNhg9mnhLKjwgGy3s%2Bkx4UoHKKkX4LXGGKm2YEa55wly%2BpiPVdrKcnmmLGfzD5Kl%2F4YsByQLXpPXkNxexe4fMZwSV4J1lH43jG8v3BHt%2Fph2%2Fw2KBTwycYs51xzN%2FqqJHVD%2Fr9h1%2FTNvnfUHkTufuHNiph8CIOK4%2BYOfOv4m6h50e%2F0MQ%2F5fBX9ZLOvzxDL33q0WMruvndp38snoX%2F0C
