@@ -4,6 +4,137 @@
 **get_Calories()- для визначення норми вживання калорій
 **get_Water()- для визначення норми води
 
-[[/Users/anna/Desktop/Untitled Diagram.jpg]]
+Дані користувача потрібно надалі зберігати для розроблення програми. Оскільки, після того як користувач буде вводити продукт, потрібно буде виводити наскільки наповнився його план по вживанню на даний момент. А також потрібно зберігати введені користувачем продукти, щоб виводити підсумки дня. 
 
+Для збререження даних планую використовувати абстрактний тип даних, який використовувався при виконанні 11 лабораторної роботи Dynamic array. Оскільки, користувач не буде вводити певну кількість даних, а кожного разу різну.
+
+Потрібно буде :
+**зберігати дані про користувача
+**зберігати введені користувачем продукти
+**виводити результати 
+
+DynamicArray:
+**size = 0 - початковий розмір
+** len()- повертає розмір масиву
+**__getitem__- дозволяє отримати значення за індексом
+**add- додає об’єкт в кінець масиву
+** _changesize- змінює розмір масиву
+**_newarray- створює новий масив
+** delete_item(item) - дозволяє видалити value з масиву
+
+Діаграма класу User:
 https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7Vbfb5swEP5reOwUIL%2F22JBufUilallVbS%2FVFRywanzIuAX61%2B8MJgQoWjqt2sskFPm%2BuzN39312cPwgLb8qyJIbjJhwvFlUOv7W8by1P6NfA1QNsFh9boBY8aiB3A7Y81dmQZsXP%2FOI5b1AjSg0z%2FpgiFKyUPcwUAqLftgBRf%2BtGcRsBOxDEGP0nkc6sW15qw6%2FZjxO2je7S9tfCm2w7SRPIMLiBPKvHD9QiLpZpWXAhJldO5cm78uE91iYYlKfk3AQhSoRHu7Srbfa%2Fczhx3V1YXd5AfFsG77LmbIF66qdQl7wVIAka3NAqffW45INgseS1iGVQZn%2B5oUpzWmAl9ahMSM0TLiIdlDhsyk21xA%2BtdYmQcVfaVsQdk9yK2214C17EXuTSfCMUMVyirltJ%2BAOoBsoe4E7yLUFQhQCspw%2FHttIQcVcblBrTG2QHQ21w8rJmbtHJukEMEyZVhWF2ISW%2B6pvFp2S3JXFklMVrS0IVr3xceeOYFpYjt%2FBtzfi2%2FGo0ZmElOzLmnWif%2Bl4fgn1DIw3ZjIy3E75C1u78XOazNCf%2FMZfn8EpZ5ZUudHTScRAncSPrlWj8IkFKJBK3Ups5MqFGECtYgU76Em95hmEXMa7OmY775BvliYDIeUeRH2oEx5FTBqtoQYNjbCMijKkkmsaFxt6iNhg9mnhLKjwgGy3s%2Bkx4UoHKKkX4LXGGKm2YEa55wly%2BpiPVdrKcnmmLGfzD5Kl%2F4YsByQLXpPXkNxexe4fMZwSV4J1lH43jG8v3BHt%2Fph2%2Fw2KBTwycYs51xzN%2FqqJHVD%2Fr9h1%2FTNvnfUHkTufuHNiph8CIOK4%2BYOfOv4m6h50e%2F0MQ%2F5fBX9ZLOvzxDL33q0WMruvndp38snoX%2F0C
+
+Код класу User(завантажую сюди, адже виникли проблеми з завантаженням файлів в репозитарій. Постараюсь якумога швидше вирішити це) 
+class User:
+    """
+    class representing User
+    """
+    def __init__(self, name, gender, weight, height, age, physical):
+        """
+        :param name: the name of user str
+        :param gender: the gender of user str
+        :param weight: the weight of user int
+        :param height: the height of user int
+        :param age: the age of user int
+        :param physical: the level of activity str-> float
+        """
+        self.name = name
+        self.gender = gender
+        self.weight = weight
+        self.height = height
+        self.age = age
+        self.physical = physical
+        if self.physical == 'minimum':
+            self.physical = 1.2
+
+        elif self.physical == 'weak':
+            self.physical = 1.375
+
+        elif self.physical == 'medium':
+            self.physical = 1.55
+
+        elif self.physical == 'high':
+            self.physical = 1.725
+
+        elif self.physical == 'extra-high':
+            self.physical = 1.9
+
+
+    def get_Calories(self):
+        """
+        :return: the number of calories the user should get
+        """
+        if self.gender == 'man':
+            calories = (10 * self.weight + 6.25 * self.height - 5 * self.age + 5) * self.physical
+        elif self.gender == 'woman':
+            calories = (10 * self.weight + 6.25 * self.height - 5 * self.age - 161) * self.physical
+        return calories
+
+    def get_Water(self):
+        """
+        :return: the number of water the user should get
+        """
+        water = self.weight * 30
+        return water
+
+if __name__ == "__main__":
+    u1 = User('Bobu', 'woman', 68, 181, 34, 'medium')
+    print(u1.get_Calories())
+    print(u1.get_Water())
+
+Діаграма класу DynamicArray:
+https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7Zbfb5swEMf%2FGqTsoRM%2FlrR9bEi3qUqlqtlUaS%2FoAg64MT5m3JL0r98ZTAih0dKp014mIeT73tnY9znbOEGYb74oKLJbTJhwfDfZOMHM8f2LwKW3EbaNMD6%2FbIRU8aSRvE5Y8BdmRdsvfeIJK3uBGlFoXvTFGKVkse5poBRW%2FbAViv5XC0jZQFjEIIbqA090Zpfln3f6V8bTrP2yN7Hry6ENtispM0iw2pOCaycIFaJuWvkmZMLkrs1L0%2B%2FzEe9uYopJfUqHm9XieXmf%2FJTfizg6%2B%2FEoblbVmZ3sM4gnu%2BDZVkLO4yulYGsnrrdtNsqK5wIkWdMVSr2wHo9sEDyV1I5pOkyR8MyU5pTIK%2BvQWJAaZ1wkc9jik5l0qSFet9Y0Q8VfaFgQdkxyK21rwp%2F0IhamJ8kuqYqVFHPXZsI7kG5h0wucQ6mtEKMQUJR8uVtGDirlcopaY26DbIpoOWxzNPfejijtBIY504rS59oOfrsN7C64mDRm1ZWUd2lDsv1ymlgRbBmnu6E70tSwsN8Avt1fe%2BQdf2po1%2Bm%2BopY7wE8J0DUWhWsWokDiPJPY1AMX4kBqS0KwlT5aEGUBMZfpvI6ZfeqUe5sGIyH1XYl692Q8SZg0MFGDhoacwVQgl7pO03hKD80%2BdD%2BOnTFNPCTb62x6TLjSIUpaC%2FAaIqOyqJgpjdOIH99PwzKw2P0Tsbdx70%2Fde4X6AWTBa3gN5PbM8%2F6IcE6sBOuQfjPEZ2feAHswxB68gljAkok7LLnmaMZXTewB%2Bn9Fd%2ByfRvfib8H1j2zpKBJMRpFjyirYQJ2CaRSlTHPN8igarT%2F0fZAkI1w%2BHqhmpDgDmdan6Cg%2BcEeSVWBujYGHfgmYZpH52Mi8%2Bu695v%2Fj5l0Lsr08fnvLuG%2B%2FZcjsfl1q397%2FX3D9Cw%3D%3D
+
+Код класу:
+import ctypes
+
+class DynamicArray:
+    """
+    class represrnting Dynamic Array
+    """
+
+    def __init__(self):
+        """Create an empty array."""
+        self._size = 0
+        self._capacity = 1
+        self._A = self._newarray(self._capacity)
+
+    def __len__(self):
+        """Return the size of array"""
+        return self._size
+
+    def __getitem__(self, k):
+        """Return element at index k."""
+        return self._A[k]
+
+    def add(self, obj):
+        """Add object to end of the array."""
+        if self._size == self._capacity:
+            self._changesize(2 * self._capacity)
+        self._A[self._size] = obj
+        self._size += 1
+
+    def _changesize(self, c):
+        """change size to capacity c."""
+        B = self._newarray(c)
+        for k in range(self._size):
+            B[k] = self._A[k]
+        self._A = B
+        self._capacity = c
+
+    def _newarray(self, c):
+        """Make new array - with size c"""
+        return (c * ctypes.py_object)()
+
+    def delete_item(self, item):
+        """Delete first occurrence of item."""
+        for k in range(self._size):
+            if self._A[k] == item:
+                for j in range(k, self._size - 1):
+                    self._A[j] = self._A[j + 1]
+                self._A[self._size - 1] = None
+                self._size -= 1
+
+                return
+        raise ValueError("value not found")  #
