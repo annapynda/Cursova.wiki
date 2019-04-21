@@ -126,4 +126,18 @@ https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&titl
                 self._A[self._size - 1] = None
                 self._size -= 1
                 return
-        raise ValueError("value not found")  #
+        raise ValueError("value not found")
+    def str(self):
+       """
+       :return: the insie of array
+       """
+       return str(__dict__)
+    if __name__ == "__main__":
+    the_food = {'apple': [("fats", 3.0), ("protein", 5.9), ("carbs", 9.5), ("ccal", 60)]}
+    d = DynamicArray()
+    d.add(the_food)
+    for i in d:
+        print(i)
+
+ 
+
