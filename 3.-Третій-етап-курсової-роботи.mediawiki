@@ -87,34 +87,29 @@ if __name__ == "__main__":
 https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7Zbfb5swEMf%2FGqTsoRM%2FlrR9bEi3qUqlqtlUaS%2FoAg64MT5m3JL0r98ZTAih0dKp014mIeT73tnY9znbOEGYb74oKLJbTJhwfDfZOMHM8f2LwKW3EbaNMD6%2FbIRU8aSRvE5Y8BdmRdsvfeIJK3uBGlFoXvTFGKVkse5poBRW%2FbAViv5XC0jZQFjEIIbqA090Zpfln3f6V8bTrP2yN7Hry6ENtispM0iw2pOCaycIFaJuWvkmZMLkrs1L0%2B%2FzEe9uYopJfUqHm9XieXmf%2FJTfizg6%2B%2FEoblbVmZ3sM4gnu%2BDZVkLO4yulYGsnrrdtNsqK5wIkWdMVSr2wHo9sEDyV1I5pOkyR8MyU5pTIK%2BvQWJAaZ1wkc9jik5l0qSFet9Y0Q8VfaFgQdkxyK21rwp%2F0IhamJ8kuqYqVFHPXZsI7kG5h0wucQ6mtEKMQUJR8uVtGDirlcopaY26DbIpoOWxzNPfejijtBIY504rS59oOfrsN7C64mDRm1ZWUd2lDsv1ymlgRbBmnu6E70tSwsN8Avt1fe%2BQdf2po1%2Bm%2BopY7wE8J0DUWhWsWokDiPJPY1AMX4kBqS0KwlT5aEGUBMZfpvI6ZfeqUe5sGIyH1XYl692Q8SZg0MFGDhoacwVQgl7pO03hKD80%2BdD%2BOnTFNPCTb62x6TLjSIUpaC%2FAaIqOyqJgpjdOIH99PwzKw2P0Tsbdx70%2Fde4X6AWTBa3gN5PbM8%2F6IcE6sBOuQfjPEZ2feAHswxB68gljAkok7LLnmaMZXTewB%2Bn9Fd%2ByfRvfib8H1j2zpKBJMRpFjyirYQJ2CaRSlTHPN8igarT%2F0fZAkI1w%2BHqhmpDgDmdan6Cg%2BcEeSVWBujYGHfgmYZpH52Mi8%2Bu695v%2Fj5l0Lsr08fnvLuG%2B%2FZcjsfl1q397%2FX3D9Cw%3D%3D
 
 Код класу:
-import ctypes
 
+import ctypes
 class DynamicArray:
     """
     class represrnting Dynamic Array
     """
-
     def __init__(self):
         """Create an empty array."""
         self._size = 0
         self._capacity = 1
         self._A = self._newarray(self._capacity)
-
     def __len__(self):
         """Return the size of array"""
         return self._size
-
     def __getitem__(self, k):
         """Return element at index k."""
         return self._A[k]
-
     def add(self, obj):
         """Add object to end of the array."""
         if self._size == self._capacity:
             self._changesize(2 * self._capacity)
         self._A[self._size] = obj
         self._size += 1
-
     def _changesize(self, c):
         """change size to capacity c."""
         B = self._newarray(c)
@@ -122,11 +117,9 @@ class DynamicArray:
             B[k] = self._A[k]
         self._A = B
         self._capacity = c
-
     def _newarray(self, c):
         """Make new array - with size c"""
         return (c * ctypes.py_object)()
-
     def delete_item(self, item):
         """Delete first occurrence of item."""
         for k in range(self._size):
@@ -135,6 +128,5 @@ class DynamicArray:
                     self._A[j] = self._A[j + 1]
                 self._A[self._size - 1] = None
                 self._size -= 1
-
                 return
         raise ValueError("value not found")  #
